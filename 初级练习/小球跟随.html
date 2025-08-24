@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  </head>
+  <style>
+    body { background:#111; color:#0f0; font-family: monospace; }
+    .ball { 
+      width:40px; height:40px; border-radius:50%; background:#4af;
+      position: fixed; left:0; top:0; transform:translate(-50%,-50%);
+    }
+    .code-panel { padding:20px; }
+    .editable-ease { 
+      width:50px; 
+      color: #ffffff;
+      background:transparent;
+      border-bottom: 1px solid #ffffff; 
+      display:inline-block; 
+      text-align:center;
+      outline: none;
+    }
+    .editable-ease:focus {
+      outline: none;
+    }
+    .editable-ease::-webkit-inner-spin-button,
+    .editable-ease::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+  <body>
+      <div class="code-panel">
+      <pre>
+      let targetX = window.innerWidth / 2;
+      let targetY = window.innerHeight / 2;
+      let currentX = targetX, currentY = targetY;
+      let ease = <input class="editable-ease" type="number" value="0.1" min="0" max="1" step="0.01">; // 0-1
+
+      window.addEventListener("mousemove", (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+      });
+
+      function lerp(a,b,t){ return a+(b-a)*t; }
+      //公式：
+      lerp(a,b,t)=a+(b - a) *t
+      a → 起始值
+      b → 目标值
+      t → 插值比例，范围 [0,1]
+      当 t = 0 → 结果等于 a
+      当 t = 1 → 结果等于 b
+      当 0 < t < 1 → 结果在 a 和 b 之间按比例插值
+      //
+      function animate(){
+        currentX = lerp(currentX,targetX,ease);
+        currentY = lerp(currentY,targetY,ease);
+        ball.style.transform = `translate(${currentX}px,${currentY}px)`;
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+      </pre>
+      </div>
+
+    <div class="ball"></div>
+
+    <script>
+    const ball = document.querySelector(".ball");
+    const easeInput = document.querySelector(".editable-ease");
+
+    let targetX = window.innerWidth / 2,
+        targetY = window.innerHeight / 2;
+    let currentX = targetX, currentY = targetY;
+    let ease = parseFloat(easeInput.value);
+
+
+    easeInput.addEventListener("input", () => {
+      let val = parseFloat(easeInput.value);
+      if (!isNaN(val)) {
+        ease = Math.min(1, Math.max(0, val)); 
+      }
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    });
+
+    function lerp(a,b,t){ return a+(b-a)*t; }
+
+    function animate(){
+      currentX = lerp(currentX,targetX,ease);
+      currentY = lerp(currentY,targetY,ease);
+      ball.style.transform = `translate(${currentX}px,${currentY}px)`;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+    </script>
+
+    </html>
+
+</body>

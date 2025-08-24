@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GSAP Lerp 风格滚动</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      .wrap {
+        display: flex;
+        gap: 50px;
+        padding: 100px;
+        height: 100%;
+        position: absolute;
+      }
+      .item {
+        width: 300px;
+        height: 400px;
+        flex-shrink: 0;
+        background: lightgreen;
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="wrap">
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+      const wrap = document.getElementById("wrap");
+      let target = 0;
+      let current = 0;
+      let ease = 0.075; // 类似 lerp 的缓动系数
+      let maxScroll = wrap.offsetWidth - window.innerWidth;
+
+      function animate() {
+        current += (target - current) * ease;
+        gsap.set(wrap, { x: -current });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      window.addEventListener("wheel", (e) => {
+        target += e.deltaY;
+        target = Math.max(0, Math.min(target, maxScroll));
+      });
+
+      window.addEventListener("resize", () => {
+        maxScroll = wrap.offsetWidth - window.innerWidth;
+      });
+    </script>
+  </body>
+</html>
